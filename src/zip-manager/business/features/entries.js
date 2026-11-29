@@ -33,6 +33,14 @@ function getEntriesFeatures({
     HIGHLIGHT_ALL_KEY,
     HIGHLIGHT_ALL_BUTTON_NAME
   } = constants;
+  const NAVIGATION_KEYS = [
+    DOWN_KEY,
+    UP_KEY,
+    PAGE_UP_KEY,
+    PAGE_DOWN_KEY,
+    HOME_KEY,
+    END_KEY
+  ];
 
   function getEntriesElementHeight(entriesElement) {
     return documentService.getHeight(entriesElement);
@@ -435,7 +443,9 @@ function getEntriesFeatures({
         if (event.key === END_KEY) {
           toggleLast();
         }
-        event.preventDefault();
+        if (NAVIGATION_KEYS.includes(event.key)) {
+          event.preventDefault();
+        }
       }
       if (!event.altKey && !modifierKeyPressed(event) && !event.shiftKey) {
         if (event.key === DOWN_KEY) {
@@ -456,7 +466,9 @@ function getEntriesFeatures({
         if (event.key === PAGE_DOWN_KEY) {
           highlightNextPage();
         }
-        event.preventDefault();
+        if (NAVIGATION_KEYS.includes(event.key)) {
+          event.preventDefault();
+        }
       }
     }
   }
