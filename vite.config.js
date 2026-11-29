@@ -13,7 +13,7 @@ export default defineConfig(() => {
     plugins: [
       react({
         compiler: true,
-        exclude: [/\/node_modules\//, /\/src\/zip-manager\/services\/lib\//]
+        refreshExclude: [/\/node_modules\//, /\/src\/zip-manager\/services\/lib\//]
       }),
       VitePWA({
         registerType: "autoUpdate",
